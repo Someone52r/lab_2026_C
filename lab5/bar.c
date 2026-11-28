@@ -44,3 +44,25 @@ int loadFromFile(ItemList* list, const char* filename) {
         if (!file) {
                 initList(list);
                 return 0;
+        }
+        //В случае, если не обнаружен файл, делает initList и всё нормально
+
+        fseek(file, 0, SEEK_END);
+        long file_size = ftell(file);
+        fseek(file, 0, SEEK_SET);
+        int Item_count = file_size / sizeof(Item);
+        //вычисление кол-ва элементов в файле.
+
+        list->items = (Item*)malloc(Item_count * sizeof(Item));
+        if (!list->items){
+                fclose(file);
+                fprintf(stderr, "Mem creation on opening file, check for any RAM errors\n");
+                return -1;
+        } //ошибка на выделение оперативки для листа
+
+        size_t read_mem = fread(list->items, sizeof(Item), Item_count, file); //size_t - unsigned целочисленый тип данных, для корректного подсчёта байтов и последующих операций для подсчёта элементов л>
+        fclose(flie);
+        list->count = ;
+        list->mem = new_mem
+
+}
