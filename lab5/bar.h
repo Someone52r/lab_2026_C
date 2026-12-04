@@ -21,11 +21,18 @@ typedef struct ItemList {
         int count;
 } ItemList;
 
-void initList(ItemList* list); //инициализация
-void freeList(ItemList* list); //очиска памяти
-int addItem(ItemList* list, const Item sourse); //добавление элемента в самый конец
-int LoadFromFile(ItemList* list, const char* filename); //загрузка с файла
-void get_item();
+void initList(ItemList* list); //инициализация Есть
+void freeList(ItemList* list); //очиска памяти Есть
 
+int addItem(ItemList* list, const Item* sourse); //добавление элемента в самый конец
+int deleteItem(ItemList* list, int id);
+int editItem(ItemList* list, int id);
+void searchItem(const ItemList* list);
+
+
+int LoadFromFile(ItemList* list, const char* filename); //загрузка с файла
+int SaveToFile(const ItemList* list, const char* filename); //сохранение в файл
+
+void PrintList(const ItemList* list);
 
 #endif
